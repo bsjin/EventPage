@@ -17,6 +17,7 @@ interface TeamDetailModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   isAdmin: boolean;
+  onScoreUpdate?: (teamId: string, scores: { game1: number; game2: number; game3: number }) => void;
 }
 
 export default function TeamDetailModal({
@@ -25,6 +26,7 @@ export default function TeamDetailModal({
   open,
   onOpenChange,
   isAdmin,
+  onScoreUpdate,
 }: TeamDetailModalProps) {
   const [editMode, setEditMode] = useState(false);
   const [editedMembers, setEditedMembers] = useState<string[]>([]);
@@ -48,6 +50,9 @@ export default function TeamDetailModal({
   if (!team) return null;
 
   const handleSave = () => {
+    if (team && onScoreUpdate) {
+      onScoreUpdate(team.id, editedScores);
+    }
     console.log('Saving team data:', { members: editedMembers, scores: editedScores });
     setEditMode(false);
   };

@@ -4,8 +4,6 @@ import ScoreBoard from "@/components/ScoreBoard";
 import EventInfoCard from "@/components/EventInfoCard";
 import TeamDetailModal from "@/components/TeamDetailModal";
 import GameRankings from "@/components/GameRankings";
-import { Button } from "@/components/ui/button";
-import { Edit } from "lucide-react";
 import type { Team, GameScore } from "@shared/schema";
 import laserArenaImage from "@assets/generated_images/Laser_arena_venue_image_8d956b57.png";
 
@@ -55,7 +53,7 @@ export default function Part1({ isAdmin = false }: Part1Props) {
     },
   ]);
 
-  const [scores] = useState<GameScore[]>([
+  const [scores, setScores] = useState<GameScore[]>([
     { teamId: "1", game1: 45, game2: 52, game3: 48 },
     { teamId: "2", game1: 52, game2: 48, game3: 55 },
     { teamId: "3", game1: 38, game2: 41, game3: 39 },
@@ -67,6 +65,16 @@ export default function Part1({ isAdmin = false }: Part1Props) {
   const handleTeamClick = (team: Team) => {
     setSelectedTeam(team);
     setTeamModalOpen(true);
+  };
+
+  const handleScoreUpdate = (teamId: string, newScores: { game1: number; game2: number; game3: number }) => {
+    setScores(prevScores => 
+      prevScores.map(score => 
+        score.teamId === teamId 
+          ? { teamId, game1: newScores.game1, game2: newScores.game2, game3: newScores.game3 }
+          : score
+      )
+    );
   };
 
   const selectedScore = selectedTeam 
@@ -107,13 +115,7 @@ export default function Part1({ isAdmin = false }: Part1Props) {
         </div>
 
         <div>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-3xl font-bold">종합 순위</h2>
-            <Button variant="outline" data-testid="button-edit-scores">
-              <Edit className="mr-2 h-4 w-4" />
-              점수 수정
-            </Button>
-          </div>
+          <h2 className="text-3xl font-bold mb-6">종합 순위</h2>
           <ScoreBoard teams={teams} scores={scores} />
         </div>
 
@@ -129,6 +131,7 @@ export default function Part1({ isAdmin = false }: Part1Props) {
         open={teamModalOpen}
         onOpenChange={setTeamModalOpen}
         isAdmin={isAdmin}
+        onScoreUpdate={handleScoreUpdate}
       />
     </div>
   );

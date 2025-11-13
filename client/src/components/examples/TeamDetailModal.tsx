@@ -28,6 +28,7 @@ export default function TeamDetailModalExample() {
         open={open}
         onOpenChange={setOpen}
         isAdmin={true}
+        onScoreUpdate={(teamId, scores) => console.log('Score updated:', teamId, scores)}
       />
     </div>
   );

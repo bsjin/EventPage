@@ -21,8 +21,12 @@ function Router({ isAdmin }: { isAdmin: boolean }) {
       <Route path="/part1">
         {() => <Part1 isAdmin={isAdmin} />}
       </Route>
-      <Route path="/part2" component={Part2} />
-      <Route path="/part3" component={Part3} />
+      <Route path="/part2">
+        {() => <Part2 isAdmin={isAdmin} />}
+      </Route>
+      <Route path="/part3">
+        {() => <Part3 isAdmin={isAdmin} />}
+      </Route>
       <Route path="/photos" component={Photos} />
       <Route component={NotFound} />
     </Switch>

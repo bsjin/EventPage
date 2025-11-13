@@ -11,49 +11,49 @@ export default function Part1() {
   const [teams] = useState<Team[]>([
     {
       id: "1",
-      name: "팀 알파",
+      name: "A",
       color: "#A855F7",
-      members: ["김철수", "이영희", "박민수"],
+      members: ["배수현_a1b", "배수현_c2d", "배수현_e3f", "배수현_g4h", "배수현_i5j", "배수현_k6l", "배수현_m7n", "배수현_o8p"],
     },
     {
       id: "2",
-      name: "팀 베타",
+      name: "B",
       color: "#06B6D4",
-      members: ["정수진", "최영수", "한지민"],
+      members: ["배수현_q9r", "배수현_s0t", "배수현_u1v", "배수현_w2x", "배수현_y3z", "배수현_a4b", "배수현_c5d", "배수현_e6f"],
     },
     {
       id: "3",
-      name: "팀 감마",
+      name: "C",
       color: "#F59E0B",
-      members: ["이준호", "박서연", "강민재"],
+      members: ["배수현_g7h", "배수현_i8j", "배수현_k9l", "배수현_m0n", "배수현_o1p", "배수현_q2r", "배수현_s3t", "배수현_u4v"],
     },
     {
       id: "4",
-      name: "팀 델타",
+      name: "D",
       color: "#EF4444",
-      members: ["윤서현", "조민석", "임다혜"],
+      members: ["배수현_w5x", "배수현_y6z", "배수현_a7b", "배수현_c8d", "배수현_e9f", "배수현_g0h", "배수현_i1j", "배수현_k2l"],
     },
     {
       id: "5",
-      name: "팀 엡실론",
+      name: "E",
       color: "#10B981",
-      members: ["신재윤", "오수빈", "하준영"],
+      members: ["배수현_m3n", "배수현_o4p", "배수현_q5r", "배수현_s6t", "배수현_u7v", "배수현_w8x", "배수현_y9z", "배수현_a0b"],
     },
     {
       id: "6",
-      name: "팀 제타",
+      name: "F",
       color: "#8B5CF6",
-      members: ["송유진", "남기훈", "차예린"],
+      members: ["배수현_c1d", "배수현_e2f", "배수현_g3h", "배수현_i4j", "배수현_k5l", "배수현_m6n", "배수현_o7p", "배수현_q8r"],
     },
   ]);
 
   const [scores] = useState<GameScore[]>([
-    { teamId: "1", game1: 6, game2: 5, game3: 6 },
-    { teamId: "2", game1: 5, game2: 6, game3: 5 },
-    { teamId: "3", game1: 4, game2: 4, game3: 4 },
-    { teamId: "4", game1: 3, game2: 3, game3: 3 },
-    { teamId: "5", game1: 2, game2: 2, game3: 2 },
-    { teamId: "6", game1: 1, game2: 1, game3: 1 },
+    { teamId: "1", game1: 45, game2: 52, game3: 48 },
+    { teamId: "2", game1: 52, game2: 48, game3: 55 },
+    { teamId: "3", game1: 38, game2: 41, game3: 39 },
+    { teamId: "4", game1: 41, game2: 35, game3: 42 },
+    { teamId: "5", game1: 35, game2: 38, game3: 35 },
+    { teamId: "6", game1: 29, game2: 46, game3: 31 },
   ]);
 
   const teamsWithRank = teams.map((team) => {

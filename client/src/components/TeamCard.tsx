@@ -19,7 +19,7 @@ export default function TeamCard({ name, color, members, rank }: TeamCardProps) 
               className="w-4 h-4 rounded-full"
               style={{ backgroundColor: color }}
             />
-            {name}
+            팀 {name}
           </CardTitle>
           {rank && (
             <Badge variant={rank <= 3 ? "default" : "secondary"}>

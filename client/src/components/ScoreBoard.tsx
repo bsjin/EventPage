@@ -12,22 +12,59 @@ interface TeamWithScore extends Team {
   game1: number | null;
   game2: number | null;
   game3: number | null;
-  total: number;
+  game1Rank: number;
+  game2Rank: number;
+  game3Rank: number;
+  totalPoints: number;
   rank: number;
 }
 
 export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
+  const teamCount = teams.length;
+  
+  const calculateRanks = (gameNumber: 1 | 2 | 3) => {
+    const gameKey = `game${gameNumber}` as keyof Pick<GameScore, 'game1' | 'game2' | 'game3'>;
+    const sorted = [...teams].sort((a, b) => {
+      const scoreA = scores.find(s => s.teamId === a.id)?.[gameKey] || 0;
+      const scoreB = scores.find(s => s.teamId === b.id)?.[gameKey] || 0;
+      return scoreB - scoreA;
+    });
+    
+    const ranks = new Map<string, number>();
+    sorted.forEach((team, idx) => {
+      ranks.set(team.id, teamCount - idx);
+    });
+    return ranks;
+  };
+
+  const game1Ranks = calculateRanks(1);
+  const game2Ranks = calculateRanks(2);
+  const game3Ranks = calculateRanks(3);
+
   const teamsWithScores: TeamWithScore[] = teams.map((team) => {
     const score = scores.find((s) => s.teamId === team.id) || {
       game1: null,
       game2: null,
       game3: null,
     };
-    const total = (score.game1 || 0) + (score.game2 || 0) + (score.game3 || 0);
-    return { ...team, ...score, total, rank: 0 };
+    
+    const game1Rank = game1Ranks.get(team.id) || 0;
+    const game2Rank = game2Ranks.get(team.id) || 0;
+    const game3Rank = game3Ranks.get(team.id) || 0;
+    const totalPoints = game1Rank + game2Rank + game3Rank;
+    
+    return { 
+      ...team, 
+      ...score, 
+      game1Rank,
+      game2Rank,
+      game3Rank,
+      totalPoints, 
+      rank: 0 
+    };
   });
 
-  teamsWithScores.sort((a, b) => b.total - a.total);
+  teamsWithScores.sort((a, b) => b.totalPoints - a.totalPoints);
   teamsWithScores.forEach((team, idx) => {
     team.rank = idx + 1;
   });
@@ -50,7 +87,7 @@ export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
                 <th className="text-center py-3 px-2 font-semibold">게임 1</th>
                 <th className="text-center py-3 px-2 font-semibold">게임 2</th>
                 <th className="text-center py-3 px-2 font-semibold">게임 3</th>
-                <th className="text-center py-3 px-2 font-semibold">총점</th>
+                <th className="text-center py-3 px-2 font-semibold">종합 점수</th>
               </tr>
             </thead>
             <tbody>
@@ -61,7 +98,7 @@ export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
                   data-testid={`row-score-${team.name}`}
                 >
                   <td className="py-3 px-2">
-                    {team.rank <= 3 ? (
+                    {team.rank <= 2 ? (
                       <Badge variant="default" className="bg-primary">
                         {team.rank}
                       </Badge>
@@ -75,7 +112,7 @@ export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
                         className="w-3 h-3 rounded-full"
                         style={{ backgroundColor: team.color }}
                       />
-                      <span className="font-medium">{team.name}</span>
+                      <span className="font-medium">팀 {team.name}</span>
                     </div>
                   </td>
                   <td className="text-center py-3 px-2">
@@ -101,7 +138,7 @@ export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
                   </td>
                   <td className="text-center py-3 px-2">
                     <span className="text-lg font-bold text-primary">
-                      {team.total}
+                      {team.totalPoints}
                     </span>
                   </td>
                 </tr>

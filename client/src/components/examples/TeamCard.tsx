@@ -3,9 +3,9 @@ import TeamCard from '../TeamCard';
 export default function TeamCardExample() {
   return (
     <TeamCard
-      name="팀 알파"
+      name="A"
       color="#A855F7"
-      members={["김철수", "이영희", "박민수"]}
+      members={["배수현_a1b", "배수현_c2d", "배수현_e3f"]}
       rank={1}
     />
   );

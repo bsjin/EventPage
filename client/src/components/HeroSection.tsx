@@ -12,10 +12,10 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 tracking-tight">
           2025 BigData Cell Summit
         </h1>
-        <p className="text-xl md:text-2xl text-white/90 mb-12 font-medium">
+        <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-12 font-medium">
           함께 만드는 최고의 순간
         </p>
         

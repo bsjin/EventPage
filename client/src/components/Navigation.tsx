@@ -23,7 +23,7 @@ export default function Navigation({ onAdminClick }: NavigationProps) {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/">
-              <a className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent" data-testid="link-home">
+              <a className="text-base sm:text-lg md:text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent" data-testid="link-home">
                 BigData Cell Summit
               </a>
             </Link>

@@ -40,13 +40,7 @@ export default function GameRankings({ teams, scores }: GameRankingsProps) {
           className="flex items-center justify-between p-2 rounded-lg hover-elevate"
         >
           <div className="flex items-center gap-3">
-            {rank <= 2 ? (
-              <Badge variant="default" className="bg-primary w-8 flex justify-center">
-                {rank}
-              </Badge>
-            ) : (
-              <span className="text-muted-foreground w-8 text-center">{rank}</span>
-            )}
+            <span className="text-muted-foreground w-8 text-center">{rank}</span>
             <div className="flex items-center gap-2">
               <div
                 className="w-3 h-3 rounded-full"

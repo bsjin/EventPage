@@ -74,7 +74,7 @@ export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
       <CardHeader>
         <CardTitle className="text-2xl flex items-center gap-2">
           <Trophy className="h-6 w-6 text-primary" />
-          게임 점수판
+          종합 순위
         </CardTitle>
       </CardHeader>
       <CardContent>

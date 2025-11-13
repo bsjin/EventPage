@@ -14,11 +14,13 @@ import Part3 from "@/pages/Part3";
 import Photos from "@/pages/Photos";
 import NotFound from "@/pages/not-found";
 
-function Router() {
+function Router({ isAdmin }: { isAdmin: boolean }) {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/part1" component={Part1} />
+      <Route path="/part1">
+        {() => <Part1 isAdmin={isAdmin} />}
+      </Route>
       <Route path="/part2" component={Part2} />
       <Route path="/part3" component={Part3} />
       <Route path="/photos" component={Photos} />
@@ -33,7 +35,7 @@ function App() {
   const { toast } = useToast();
 
   const handleAdminAuth = (password: string) => {
-    if (password === "admin123") {
+    if (password === "20251120") {
       setIsAdmin(true);
       setAdminModalOpen(false);
       toast({
@@ -54,7 +56,7 @@ function App() {
       <TooltipProvider>
         <div className="min-h-screen bg-background">
           <Navigation onAdminClick={() => setAdminModalOpen(true)} />
-          <Router />
+          <Router isAdmin={isAdmin} />
           <AdminModal
             open={adminModalOpen}
             onOpenChange={setAdminModalOpen}

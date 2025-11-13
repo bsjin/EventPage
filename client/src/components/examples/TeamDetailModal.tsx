@@ -27,6 +27,7 @@ export default function TeamDetailModalExample() {
         score={score}
         open={open}
         onOpenChange={setOpen}
+        isAdmin={true}
       />
     </div>
   );

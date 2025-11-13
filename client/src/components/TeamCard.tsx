@@ -6,11 +6,10 @@ interface TeamCardProps {
   name: string;
   color: string;
   members: string[];
-  rank?: number;
   onClick?: () => void;
 }
 
-export default function TeamCard({ name, color, members, rank, onClick }: TeamCardProps) {
+export default function TeamCard({ name, color, members, onClick }: TeamCardProps) {
   return (
     <Card 
       className="hover-elevate active-elevate-2 cursor-pointer" 
@@ -18,20 +17,13 @@ export default function TeamCard({ name, color, members, rank, onClick }: TeamCa
       onClick={onClick}
     >
       <CardHeader>
-        <div className="flex items-center justify-between gap-2">
-          <CardTitle className="text-xl flex items-center gap-2">
-            <div
-              className="w-4 h-4 rounded-full"
-              style={{ backgroundColor: color }}
-            />
-            팀 {name}
-          </CardTitle>
-          {rank && (
-            <Badge variant={rank <= 2 ? "default" : "secondary"}>
-              {rank}위
-            </Badge>
-          )}
-        </div>
+        <CardTitle className="text-xl flex items-center gap-2">
+          <div
+            className="w-4 h-4 rounded-full"
+            style={{ backgroundColor: color }}
+          />
+          팀 {name}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">

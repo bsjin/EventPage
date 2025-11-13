@@ -9,7 +9,11 @@ import { Edit } from "lucide-react";
 import type { Team, GameScore } from "@shared/schema";
 import laserArenaImage from "@assets/generated_images/Laser_arena_venue_image_8d956b57.png";
 
-export default function Part1() {
+interface Part1Props {
+  isAdmin?: boolean;
+}
+
+export default function Part1({ isAdmin = false }: Part1Props) {
   const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
   const [teamModalOpen, setTeamModalOpen] = useState(false);
   const [teams] = useState<Team[]>([
@@ -60,13 +64,6 @@ export default function Part1() {
     { teamId: "6", game1: 29, game2: 46, game3: 31 },
   ]);
 
-  const teamsWithRank = teams.map((team) => {
-    const score = scores.find((s) => s.teamId === team.id);
-    const total = (score?.game1 || 0) + (score?.game2 || 0) + (score?.game3 || 0);
-    return { team, total };
-  });
-  teamsWithRank.sort((a, b) => b.total - a.total);
-
   const handleTeamClick = (team: Team) => {
     setSelectedTeam(team);
     setTeamModalOpen(true);
@@ -97,13 +94,12 @@ export default function Part1() {
             <h2 className="text-3xl font-bold">팀 구성</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {teamsWithRank.map(({ team }, idx) => (
+            {teams.map((team) => (
               <TeamCard
                 key={team.id}
                 name={team.name}
                 color={team.color}
                 members={team.members}
-                rank={idx + 1}
                 onClick={() => handleTeamClick(team)}
               />
             ))}
@@ -132,6 +128,7 @@ export default function Part1() {
         score={selectedScore}
         open={teamModalOpen}
         onOpenChange={setTeamModalOpen}
+        isAdmin={isAdmin}
       />
     </div>
   );

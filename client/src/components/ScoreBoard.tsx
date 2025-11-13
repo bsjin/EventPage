@@ -79,15 +79,15 @@ export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <table className="w-full min-w-max">
             <thead>
               <tr className="border-b">
-                <th className="text-left py-3 px-2 font-semibold">순위</th>
-                <th className="text-left py-3 px-2 font-semibold">팀명</th>
-                <th className="text-center py-3 px-2 font-semibold">게임 1</th>
-                <th className="text-center py-3 px-2 font-semibold">게임 2</th>
-                <th className="text-center py-3 px-2 font-semibold">게임 3</th>
-                <th className="text-center py-3 px-2 font-semibold">종합 점수</th>
+                <th className="text-left py-2 sm:py-3 px-1 sm:px-2 font-semibold whitespace-nowrap text-sm sm:text-base">순위</th>
+                <th className="text-left py-2 sm:py-3 px-1 sm:px-2 font-semibold whitespace-nowrap text-sm sm:text-base">팀명</th>
+                <th className="text-center py-2 sm:py-3 px-1 sm:px-2 font-semibold whitespace-nowrap text-sm sm:text-base">게임 1</th>
+                <th className="text-center py-2 sm:py-3 px-1 sm:px-2 font-semibold whitespace-nowrap text-sm sm:text-base">게임 2</th>
+                <th className="text-center py-2 sm:py-3 px-1 sm:px-2 font-semibold whitespace-nowrap text-sm sm:text-base">게임 3</th>
+                <th className="text-center py-2 sm:py-3 px-1 sm:px-2 font-semibold whitespace-nowrap text-sm sm:text-base">종합 점수</th>
               </tr>
             </thead>
             <tbody>
@@ -97,47 +97,47 @@ export default function ScoreBoard({ teams, scores }: ScoreBoardProps) {
                   className="border-b hover-elevate"
                   data-testid={`row-score-${team.name}`}
                 >
-                  <td className="py-3 px-2">
+                  <td className="py-2 sm:py-3 px-1 sm:px-2 whitespace-nowrap">
                     {team.rank <= 2 ? (
-                      <Badge variant="default" className="bg-primary">
+                      <Badge variant="default" className="bg-primary text-xs sm:text-sm">
                         {team.rank}
                       </Badge>
                     ) : (
-                      <span className="text-muted-foreground">{team.rank}</span>
+                      <span className="text-muted-foreground text-sm sm:text-base">{team.rank}</span>
                     )}
                   </td>
-                  <td className="py-3 px-2">
-                    <div className="flex items-center gap-2">
+                  <td className="py-2 sm:py-3 px-1 sm:px-2 whitespace-nowrap">
+                    <div className="flex items-center gap-1 sm:gap-2">
                       <div
-                        className="w-3 h-3 rounded-full"
+                        className="w-2 h-2 sm:w-3 sm:h-3 rounded-full flex-shrink-0"
                         style={{ backgroundColor: team.color }}
                       />
-                      <span className="font-medium">팀 {team.name}</span>
+                      <span className="font-medium text-sm sm:text-base">팀 {team.name}</span>
                     </div>
                   </td>
-                  <td className="text-center py-3 px-2">
+                  <td className="text-center py-2 sm:py-3 px-1 sm:px-2 whitespace-nowrap">
                     {team.game1 !== null ? (
-                      <span className="font-semibold">{team.game1}</span>
+                      <span className="font-semibold text-sm sm:text-base">{team.game1}</span>
                     ) : (
-                      <span className="text-muted-foreground">-</span>
+                      <span className="text-muted-foreground text-sm sm:text-base">-</span>
                     )}
                   </td>
-                  <td className="text-center py-3 px-2">
+                  <td className="text-center py-2 sm:py-3 px-1 sm:px-2 whitespace-nowrap">
                     {team.game2 !== null ? (
-                      <span className="font-semibold">{team.game2}</span>
+                      <span className="font-semibold text-sm sm:text-base">{team.game2}</span>
                     ) : (
-                      <span className="text-muted-foreground">-</span>
+                      <span className="text-muted-foreground text-sm sm:text-base">-</span>
                     )}
                   </td>
-                  <td className="text-center py-3 px-2">
+                  <td className="text-center py-2 sm:py-3 px-1 sm:px-2 whitespace-nowrap">
                     {team.game3 !== null ? (
-                      <span className="font-semibold">{team.game3}</span>
+                      <span className="font-semibold text-sm sm:text-base">{team.game3}</span>
                     ) : (
-                      <span className="text-muted-foreground">-</span>
+                      <span className="text-muted-foreground text-sm sm:text-base">-</span>
                     )}
                   </td>
-                  <td className="text-center py-3 px-2">
-                    <span className="text-lg font-bold text-primary">
+                  <td className="text-center py-2 sm:py-3 px-1 sm:px-2 whitespace-nowrap">
+                    <span className="text-base sm:text-lg font-bold text-primary">
                       {team.totalPoints}
                     </span>
                   </td>

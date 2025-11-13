@@ -8,13 +8,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Check, X } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Check, X, Plus, Trash2 } from "lucide-react";
 
 interface EventInfo {
   title: string;
   time: string;
   location: string;
   address: string;
+  notices: string[];
 }
 
 interface EventInfoEditModalProps {
@@ -46,9 +48,27 @@ export default function EventInfoEditModal({
     onOpenChange(false);
   };
 
+  const addNotice = () => {
+    setEditedInfo({
+      ...editedInfo,
+      notices: [...editedInfo.notices, ""],
+    });
+  };
+
+  const updateNotice = (index: number, value: string) => {
+    const newNotices = [...editedInfo.notices];
+    newNotices[index] = value;
+    setEditedInfo({ ...editedInfo, notices: newNotices });
+  };
+
+  const removeNotice = (index: number) => {
+    const newNotices = editedInfo.notices.filter((_, i) => i !== index);
+    setEditedInfo({ ...editedInfo, notices: newNotices });
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>행사 정보 수정</DialogTitle>
         </DialogHeader>
@@ -100,6 +120,45 @@ export default function EventInfoEditModal({
               }
               data-testid="input-event-address"
             />
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <Label>안내사항</Label>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={addNotice}
+                data-testid="button-add-notice"
+              >
+                <Plus className="mr-2 h-4 w-4" />
+                항목 추가
+              </Button>
+            </div>
+            <div className="space-y-2">
+              {editedInfo.notices.map((notice, index) => (
+                <div key={index} className="flex gap-2">
+                  <Textarea
+                    value={notice}
+                    onChange={(e) => updateNotice(index, e.target.value)}
+                    placeholder="안내사항을 입력하세요"
+                    className="flex-1"
+                    rows={2}
+                    data-testid={`input-notice-${index}`}
+                  />
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => removeNotice(index)}
+                    data-testid={`button-remove-notice-${index}`}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="flex gap-2">

@@ -10,6 +10,11 @@ export default function EventInfoEditModalExample() {
     time: '19:00',
     location: '제주흑다돈 강남직영점',
     address: '서울특별시 강남구 테헤란로 123',
+    notices: [
+      '레이저 아레나에서 도보 5분 거리에 위치해 있습니다',
+      '편안한 분위기에서 맛있는 식사를 즐기실 수 있습니다',
+      '특별 메뉴가 준비되어 있습니다',
+    ],
   };
 
   return (

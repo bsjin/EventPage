@@ -2,8 +2,11 @@ import { useState } from "react";
 import TeamCard from "@/components/TeamCard";
 import ScoreBoard from "@/components/ScoreBoard";
 import EventInfoCard from "@/components/EventInfoCard";
+import EventInfoEditModal from "@/components/EventInfoEditModal";
 import TeamDetailModal from "@/components/TeamDetailModal";
 import GameRankings from "@/components/GameRankings";
+import { Button } from "@/components/ui/button";
+import { Edit } from "lucide-react";
 import type { Team, GameScore } from "@shared/schema";
 import laserArenaImage from "@assets/generated_images/Laser_arena_venue_image_8d956b57.png";
 
@@ -14,6 +17,23 @@ interface Part1Props {
 export default function Part1({ isAdmin = false }: Part1Props) {
   const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
   const [teamModalOpen, setTeamModalOpen] = useState(false);
+  const [eventEditModalOpen, setEventEditModalOpen] = useState(false);
+
+  const [eventInfo, setEventInfo] = useState({
+    title: "레이저 아레나",
+    time: "17:00",
+    location: "강남 레이저 아레나",
+    address: "서울특별시 강남구 테헤란로 456",
+    notices: [
+      "팀별로 3개의 게임을 진행합니다",
+      "각 게임마다 점수가 부여되며, 종합 점수로 순위가 결정됩니다",
+      "안전을 위해 운동화 착용을 권장합니다",
+    ],
+  });
+
+  const handleEventInfoSave = (newInfo: typeof eventInfo) => {
+    setEventInfo(newInfo);
+  };
   const [teams] = useState<Team[]>([
     {
       id: "1",
@@ -85,16 +105,36 @@ export default function Part1({ isAdmin = false }: Part1Props) {
     <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-8">1부 - 레이저 아레나</h1>
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="text-4xl md:text-5xl font-bold">1부 - 레이저 아레나</h1>
+            {isAdmin && (
+              <Button
+                variant="outline"
+                onClick={() => setEventEditModalOpen(true)}
+                data-testid="button-edit-event-info"
+              >
+                <Edit className="mr-2 h-4 w-4" />
+                행사 정보 수정
+              </Button>
+            )}
+          </div>
           <EventInfoCard
             part="1부"
-            title="레이저 아레나 게임"
-            time="17:00"
-            location="레이저 아레나 강남역점"
-            address="서울특별시 강남구 강남대로 지하 396"
+            title={eventInfo.title}
+            time={eventInfo.time}
+            location={eventInfo.location}
+            address={eventInfo.address}
             image={laserArenaImage}
             color="bg-primary"
           />
+          <div className="prose max-w-none mt-6">
+            <h3 className="text-2xl font-semibold mb-4">안내사항</h3>
+            <ul className="space-y-2 text-muted-foreground">
+              {eventInfo.notices.map((notice, index) => (
+                <li key={index}>{notice}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div>
@@ -132,6 +172,13 @@ export default function Part1({ isAdmin = false }: Part1Props) {
         onOpenChange={setTeamModalOpen}
         isAdmin={isAdmin}
         onScoreUpdate={handleScoreUpdate}
+      />
+
+      <EventInfoEditModal
+        open={eventEditModalOpen}
+        onOpenChange={setEventEditModalOpen}
+        eventInfo={eventInfo}
+        onSave={handleEventInfoSave}
       />
     </div>
   );

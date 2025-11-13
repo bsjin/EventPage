@@ -17,6 +17,11 @@ export default function Part3({ isAdmin = false }: Part3Props) {
     time: "21:00",
     location: "미정",
     address: "추후 공지 예정",
+    notices: [
+      "자유로운 네트워킹 시간",
+      "소규모 그룹 활동",
+      "즐거운 대화와 휴식",
+    ],
   });
 
   const handleSave = (newInfo: typeof eventInfo) => {
@@ -64,9 +69,9 @@ export default function Part3({ isAdmin = false }: Part3Props) {
         <div className="prose max-w-none">
           <h3 className="text-2xl font-semibold mb-4">예상 프로그램</h3>
           <ul className="space-y-2 text-muted-foreground">
-            <li>자유로운 네트워킹 시간</li>
-            <li>소규모 그룹 활동</li>
-            <li>즐거운 대화와 휴식</li>
+            {eventInfo.notices.map((notice, index) => (
+              <li key={index}>{notice}</li>
+            ))}
           </ul>
         </div>
       </div>
